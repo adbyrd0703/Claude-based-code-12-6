@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheetah - Mentorship That Gets You Hired</title>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #F9FAFB;
+      color: #374151;
+    }
+    
+    /* Header */
+    .header {
+      background: white;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      color: #6B7280;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover { color: #3B82F6; }
+    
+    .btn-primary {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.3s;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 120px 20px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    
+    .hero .tagline {
+      font-size: 28px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    
+    .hero-button {
+      padding: 16px 40px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+    
+    .hero-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .hero-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .hero-stats {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .hero-stat {
+      text-align: center;
+    }
+    
+    .hero-stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .hero-stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    /* Value Prop Section */
+    .value-section {
+      padding: 100px 20px;
+      background: white;
+    }
+    
+    .value-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 60px;
+    }
+    
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    
+    .value-card {
+      padding: 40px;
+      background: #F9FAFB;
+      border-radius: 16px;
+      border: 2px solid #E5E7EB;
+      transition: all 0.3s;
+    }
+    
+    .value-card:hover {
+      border-color: #3B82F6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+      transform: translateY(-4px);
+    }
+    
+    .value-card.featured {
+      border-color: #10B981;
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    }
+    
+    .value-card.featured:hover {
+      border-color: #059669;
+    }
+    
+    .value-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .value-card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 16px;
+    }
+    
+    .value-card p {
+      font-size: 16px;
+      color: #6B7280;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .value-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #10B981;
+      color: white;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    
+    /* Recruiter Section */
+    .recruiter-section {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+    }
+    
+    .recruiter-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .recruiter-title {
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .recruiter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    
+    .recruiter-stat {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .recruiter-stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .recruiter-stat-label {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+    
+    .recruiter-cta {
+      text-align: center;
+    }
+    
+    .recruiter-cta-button {
+      display: inline-block;
+      padding: 18px 48px;
+      background: white;
+      color: #059669;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+    
+    .recruiter-cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+    
+    /* Founder Program */
+    .founder-section {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    }
+    
+    .founder-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .founder-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: #3B82F6;
+      color: white;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    
+    .founder-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+    
+    .founder-subtitle {
+      font-size: 20px;
+      color: #6B7280;
+      margin-bottom: 40px;
+    }
+    
+    .founder-benefits {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    
+    .founder-benefit {
+      padding: 24px;
+      background: white;
+      border-radius: 12px;
+      text-align: left;
+      border: 2px solid #BFDBFE;
+    }
+    
+    .founder-benefit-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+    
+    .founder-benefit-desc {
+      font-size: 15px;
+      color: #6B7280;
+    }
+    
+    .founder-value {
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      border: 2px solid #3B82F6;
+    }
+    
+    .founder-price {
+      font-size: 18px;
+      color: #6B7280;
+      margin-bottom: 16px;
+    }
+    
+    .founder-price-old {
+      text-decoration: line-through;
+      font-size: 32px;
+      color: #9CA3AF;
+    }
+    
+    .founder-price-new {
+      font-size: 56px;
+      font-weight: 700;
+      color: #10B981;
+    }
+    
+    .founder-savings {
+      font-size: 18px;
+      color: #059669;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    
+    .founder-progress {
+      margin-bottom: 32px;
+    }
+    
+    .founder-progress-label {
+      font-size: 16px;
+      color: #6B7280;
+      margin-bottom: 12px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #E5E7EB;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      width: 34%;
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #059669);
+    }
+    
+    /* How It Works */
+    .how-section {
+      padding: 100px 20px;
+      background: white;
+    }
+    
+    .how-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    
+    .how-step {
+      text-align: center;
+    }
+    
+    .how-step-number {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #3B82F6, #2563EB);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+    
+    .how-step h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+    
+    .how-step p {
+      font-size: 15px;
+      color: #6B7280;
+      line-height: 1.6;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #1F2937;
+      color: #D1D5DB;
+      padding: 60px 20px 40px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-section h4 {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-section ul li a {
+      color: #D1D5DB;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    
+    .footer-section ul li a:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .veteran-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    /* Mobile */
+    @media (max-width: 968px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 36px; }
+      .hero .tagline { font-size: 20px; }
+      .value-grid,
+      .recruiter-grid,
+      .founder-benefits,
+      .how-grid,
+      .footer-content { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="/" class="logo">🐆 Cheetah</a>
+    <nav class="nav-links">
+      <a href="#for-recruiters">For Recruiters</a>
+      <a href="/about.html">About</a>
+      <a href="/login.html">Sign In</a>
+      <a href="/signup.html" class="btn-primary">Get Started</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Mentorship That Gets You Hired</h1>
+    <p class="tagline">The only platform where mentorship meets recruiting</p>
+    <div class="hero-buttons">
+      <a href="/signup.html" class="hero-button">Find a Mentor</a>
+      <a href="/signup.html" class="hero-button secondary">Hire Top Talent</a>
+    </div>
+    
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">5,847</div>
+        <div class="hero-stat-label">Active Professionals</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">1,847</div>
+        <div class="hero-stat-label">Actively Searching</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">1,200+</div>
+        <div class="hero-stat-label">Mentors</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">100</div>
+        <div class="hero-stat-label">Founding Recruiters</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition -->
+  <section class="value-section">
+    <div class="value-content">
+      <h2 class="section-title">For Everyone in Your Career Journey</h2>
+      <div class="value-grid">
+        
+        <div class="value-card">
+          <div class="value-icon">👤</div>
+          <h3>For Professionals</h3>
+          <p>Get career guidance from experienced mentors. Upload your video introduction and get discovered by top recruiters looking for talent like you.</p>
+        </div>
+        
+        <div class="value-card">
+          <div class="value-icon">🎓</div>
+          <h3>For Mentors</h3>
+          <p>Share your expertise and help the next generation. Guide professionals through career transitions and help them achieve their goals.</p>
+        </div>
+        
+        <div class="value-card featured">
+          <span class="value-badge">FREE for Founders</span>
+          <div class="value-icon">💼</div>
+          <h3>For Recruiters</h3>
+          <p>Access 1,847 actively searching candidates with video introductions. No placement fees. Unlimited messaging. FREE lifetime for first 100.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruiter Benefits -->
+  <section class="recruiter-section" id="for-recruiters">
+    <div class="recruiter-content">
+      <h2 class="recruiter-title">Find Your Next Great Hire in Minutes</h2>
+      
+      <div class="recruiter-grid">
+        <div class="recruiter-stat">
+          <div class="recruiter-stat-number">1,847</div>
+          <div class="recruiter-stat-label">Actively Searching</div>
+        </div>
+        <div class="recruiter-stat">
+          <div class="recruiter-stat-number">234</div>
+          <div class="recruiter-stat-label">With Video Intros</div>
+        </div>
+        <div class="recruiter-stat">
+          <div class="recruiter-stat-number">89</div>
+          <div class="recruiter-stat-label">Added This Week</div>
+        </div>
+        <div class="recruiter-stat">
+          <div class="recruiter-stat-number">24h</div>
+          <div class="recruiter-stat-label">Avg Response Time</div>
+        </div>
+      </div>
+      
+      <div class="recruiter-cta">
+        <a href="/signup.html" class="recruiter-cta-button">Claim Your Founder Spot Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Program -->
+  <section class="founder-section">
+    <div class="founder-content">
+      <span class="founder-badge">LIMITED TIME OFFER</span>
+      <h2 class="founder-title">Founding Recruiter Program</h2>
+      <p class="founder-subtitle">Be one of the first 100 recruiters. Get lifetime FREE access.</p>
+      
+      <div class="founder-benefits">
+        <div class="founder-benefit">
+          <div class="founder-benefit-title">✨ Free Forever</div>
+          <div class="founder-benefit-desc">No monthly fees. No hidden costs. Ever.</div>
+        </div>
+        <div class="founder-benefit">
+          <div class="founder-benefit-title">🚀 Unlimited Everything</div>
+          <div class="founder-benefit-desc">Unlimited searches, messages, and video views.</div>
+        </div>
+        <div class="founder-benefit">
+          <div class="founder-benefit-title">⭐ Founding Badge</div>
+          <div class="founder-benefit-desc">Stand out with exclusive founder status.</div>
+        </div>
+        <div class="founder-benefit">
+          <div class="founder-benefit-title">🎯 Priority Support</div>
+          <div class="founder-benefit-desc">Direct line to our team for help.</div>
+        </div>
+      </div>
+      
+      <div class="founder-value">
+        <div class="founder-price">
+          <span class="founder-price-old">$199/month</span> → 
+          <span class="founder-price-new">FREE</span>
+        </div>
+        <div class="founder-savings">Save $2,388/year</div>
+      </div>
+      
+      <div class="founder-progress">
+        <div class="founder-progress-label">34 of 100 spots claimed</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+      
+      <a href="/signup.html" class="recruiter-cta-button">Claim Your Founder Spot Now →</a>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <div class="how-content">
+      <h2 class="section-title">How It Works for Recruiters</h2>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-step-number">1</div>
+          <h3>Sign Up Free</h3>
+          <p>Create your recruiter account in 2 minutes. No credit card required.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-number">2</div>
+          <h3>Browse Candidates</h3>
+          <p>Search 1,847 active job seekers by skills, experience, and location.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-number">3</div>
+          <h3>Watch Videos</h3>
+          <p>View 60-second video introductions. Skip phone screens.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-number">4</div>
+          <h3>Connect & Hire</h3>
+          <p>Message candidates directly. Make offers. No fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      
+      <div class="footer-section">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/find-mentors.html">Find Mentors</a></li>
+          <li><a href="/browse-jobs.html">Browse Jobs</a></li>
+          <li><a href="/community.html">Community</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>For Recruiters</h4>
+        <ul>
+          <li><a href="/signup.html">Join as Founder</a></li>
+          <li><a href="/search-candidates.html">Search Candidates</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+      
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2025 Cheetah. All rights reserved.</p>
+      <div class="veteran-badge">
+        <span>🇺🇸</span>
+        <span>Veteran-Owned & Operated</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+```
